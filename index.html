@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script data-stellaria-pagina>(function(){
+if(window.stellaria)return;
+var CHAVE="stellaria-pagina:"+location.pathname;
+var ouvintes=[];var estado=null;
+try{estado=JSON.parse(localStorage.getItem(CHAVE)||"null");}catch(e){}
+var tocando=null;
+function navegador(texto){try{if(!("speechSynthesis" in window))return;var u=new SpeechSynthesisUtterance(String(texto==null?"":texto).slice(0,4000));u.lang="pt-BR";u.rate=0.95;var v=voz();if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+function voz(){try{var vs=speechSynthesis.getVoices()||[];for(var i=0;i<vs.length;i++){if(/^pt(-|_)?BR/i.test(vs[i].lang))return vs[i];}for(var j=0;j<vs.length;j++){if(/^pt/i.test(vs[j].lang))return vs[j];}}catch(e){}return null;}
+var api={
+  publicada:true,
+  estado:estado,
+  enviar:function(texto,dados){try{window.dispatchEvent(new CustomEvent("stellaria:enviar",{detail:{texto:texto,dados:dados}}));}catch(e){}},
+  guardar:function(e){api.estado=e;try{localStorage.setItem(CHAVE,JSON.stringify(e));}catch(x){}},
+  falar:function(texto){api.calar();var m=window.__stellariaNarracao,k=String(texto==null?"":texto).replace(/\s+/g," ").trim();
+    if(m&&m[k]){try{tocando=new Audio(m[k]);tocando.play().catch(function(){tocando=null;navegador(texto);});return;}catch(e){}}
+    navegador(texto);},
+  calar:function(){try{if(tocando){tocando.pause();tocando=null;}}catch(e){}try{speechSynthesis.cancel();}catch(e){}},
+  aoReceber:function(fn){if(typeof fn==="function")ouvintes.push(fn);}
+};
+window.stellaria=api;
+})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruzador do gabarito · SEDUC-PA / FGV · Artes</title>
+<style>
+:root{
+  --paper:#f7f5f0;--card:#fffdf9;--ink:#1c1b19;--mute:#66625a;--rule:#dcd6ca;--alert:#b42318;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,5vw,56px) clamp(16px,4vw,32px) 80px}
+.eyebrow{font:500 12px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+h1{font:400 clamp(34px,7vw,56px)/1.02 var(--serif);margin:0 0 14px;letter-spacing:-.01em}
+.lede{font:400 clamp(17px,2.4vw,20px)/1.45 var(--serif);color:var(--mute);margin:0 0 28px;max-width:34em}
+.start{display:block;width:100%;min-height:68px;border:0;border-radius:10px;background:var(--ink);color:var(--paper);font:500 clamp(17px,2.6vw,20px)/1.2 var(--sans);cursor:pointer;transition:transform .15s,background .15s}
+.start:hover{background:#000;transform:translateY(-1px)}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.panel{margin-top:22px;padding:22px;background:var(--card);border:1px solid var(--rule);border-radius:10px}
+label.big{display:block;font:600 14px var(--sans);margin-bottom:8px}
+textarea{width:100%;min-height:120px;padding:14px;border:1px solid var(--rule);border-radius:8px;background:#fff;font:15px/1.5 var(--mono);color:var(--ink);resize:vertical}
+.hint{font-size:13.5px;color:var(--mute);margin:10px 0 16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:8px;padding:11px 18px;font:500 15px var(--sans);cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{filter:brightness(1.15)}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:14px var(--sans);min-height:44px}
+.msgs{list-style:none;padding:0;margin:14px 0 0}
+.msgs li{font-size:14px;padding:6px 0 6px 14px;border-left:3px solid var(--alert);margin-bottom:6px}
+.msgs li.ok{border-color:var(--rule);color:var(--mute)}
+section.s{margin-top:52px}
+.sh{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:20px}
+.sh .n{font:500 13px var(--mono);color:var(--mute)}
+.sh h2{font:400 clamp(22px,3.4vw,28px)/1.15 var(--serif);margin:0}
+.alert{border-left:3px solid var(--alert);padding:10px 14px;background:#fbf1ef;margin:14px 0;font-size:15px}
+.note{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.big-n{font:400 clamp(64px,14vw,104px)/.9 var(--serif);letter-spacing:-.02em}
+.big-n small{font-size:.32em;color:var(--mute);margin-left:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule)}
+.two>div{padding:18px 18px 18px 0}
+.two>div+div{border-left:1px solid var(--rule);padding-left:18px}
+.lbl{font:500 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.val{font:400 38px/1.1 var(--serif);margin:6px 0 8px}
+.selo{display:inline-block;font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border:1.5px solid var(--ink);border-radius:4px}
+.selo.bad{border-color:var(--alert);color:var(--alert)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:10px 6px;border-bottom:1px solid var(--rule);text-align:left}
+th{font:500 12px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+tr.zero td{color:var(--alert);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:6px}
+.c{font:12px/1.3 var(--mono);padding:6px 0 5px;text-align:center;border-top:2px solid var(--ink);background:var(--card)}
+.c b{display:block;font-weight:600;font-size:13px}
+.c.x{border-top-color:var(--alert);color:var(--alert)}
+.c span{color:var(--mute);font-size:11px}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.nota{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+ol.items{list-style:none;padding:0;margin:0}
+.it{padding:18px 0;border-bottom:1px solid var(--rule)}
+.it-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.qn{font:400 26px/1 var(--serif);min-width:56px}
+.meta{font-size:14px;color:var(--mute)}
+.tag{margin-left:auto;font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.tag.on{color:var(--alert)}
+.it p{margin:8px 0 0;max-width:42em}
+.it .small{font-size:14px;color:var(--mute)}
+.act{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.act .btn{padding:9px 14px;font-size:14px}
+.stop{display:inline-block;font:500 14px var(--sans);padding:9px 14px;border:1px dashed var(--mute);border-radius:8px;color:var(--mute)}
+.ord{font:500 12px var(--mono);color:var(--mute)}
+.silence{padding:16px 18px;border:1px solid var(--ink);border-radius:8px;margin-bottom:22px;background:var(--card)}
+.silence h3{font:600 15px var(--sans);margin:0 0 6px}
+.silence p{margin:4px 0;font-size:14.5px}
+.ctrl{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin-bottom:14px}
+select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:#fff;font:15px var(--sans);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:10px 14px;font:500 14px var(--sans);cursor:pointer;min-height:44px;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+pre.txt{white-space:pre-wrap;font:15px/1.6 var(--serif);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:18px;margin:0;max-height:420px;overflow:auto}
+.count{font:13px var(--mono);color:var(--mute)}
+.sim{width:100%}
+.sim td{vertical-align:middle}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;min-height:36px;margin-right:12px}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.chk.dis{opacity:.4;cursor:not-allowed}
+.simres{margin-top:18px;padding:16px 18px;background:var(--card);border:1px solid var(--rule);border-radius:8px}
+.simres p{margin:4px 0}
+.prot li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.prot{list-style:none;padding:0;margin:0}
+.prot time{font:13px var(--mono);color:var(--mute)}
+.deadline{font:400 20px/1.4 var(--serif);margin:0 0 14px}
+a{color:var(--ink)}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.fade{animation:f .35s ease both}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){
+  .two{grid-template-columns:1fr}
+  .two>div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+  .ctrl{grid-template-columns:1fr}
+  .tag{margin-left:0;width:100%}
+  .grid{gap:3px}
+  .c{font-size:11px}
+}
+</style>
+<style>
+  body{border-left:6px solid #703e5c!important;box-sizing:border-box}
+  @media (max-width:860px){body{border-left-width:5px!important}}
+  @media print{body{border-left:none!important}}
+</style>
+</head>
+<body>
+
+<div data-carimbo-estrategia style="position:relative;z-index:9;background:#703e5c;color:#fff;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:9px 18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+  <span style="width:10px;height:10px;border-radius:50%;background:#ffffffcc;flex-shrink:0"></span>
+  <span>Recursos contra o gabarito preliminar</span>
+  
+</div>
+<div class="wrap">
+<header>
+  <p class="eyebrow">SEDUC-PA · FGV · Professor Classe I – Artes · Tipo 1 Branca</p>
+  <h1>Cruzador do gabarito</h1>
+  <p class="lede">Cole as 60 letras. Sai o placar por parte e por disciplina, a lista do que errou com o pedido certo para cada questão e o recurso pronto para copiar.</p>
+  <button id="start" class="start" type="button">Comece aqui: cole suas letras</button>
+</header>
+
+<section id="entrada" class="panel" hidden>
+  <label class="big" for="txt">Suas 60 marcações, como estão no cartão</label>
+  <textarea id="txt" spellcheck="false" placeholder="1B 2D 3E …   ou   1-B 2-D …   ou   B D E …"></textarea>
+  <p class="hint">Aceita número e letra (1B, 1-B, 1 B), com ou sem espaço, maiúscula ou minúscula, ou só as letras em sequência. Use X, * ou ? para questão em branco ou rasurada, que conta zero (8.9).</p>
+  <div class="row">
+    <button id="go" class="btn" type="button">Cruzar com o gabarito</button>
+    <button id="clr" class="link" type="button">Limpar</button>
+  </div>
+  <ul id="msgs" class="msgs" aria-live="polite"></ul>
+</section>
+
+<main id="out" hidden>
+  <section class="s"><div class="sh"><span class="n">01</span><h2>Acertos</h2></div><div id="s1"></div></section>
+  <section class="s"><div class="sh"><span class="n">02</span><h2>Por parte</h2></div><div id="s2"></div></section>
+  <section class="s"><div class="sh"><span class="n">03</span><h2>Por disciplina</h2></div><div id="s3"></div></section>
+  <section class="s"><div class="sh"><span class="n">04</span><h2>Nota estimada</h2></div><div id="s4"></div></section>
+  <section class="s"><div class="sh"><span class="n">05</span><h2>Questões erradas e o pedido de cada uma</h2></div><div id="s5"></div></section>
+  <section class="s" id="sec6"><div class="sh"><span class="n">06</span><h2>Copiar recurso</h2></div><div id="s6"></div></section>
+  <section class="s"><div class="sh"><span class="n">07</span><h2>Simulador</h2></div><div id="s7"></div></section>
+  <section class="s"><div class="sh"><span class="n">08</span><h2>Protocolo</h2></div><div id="s8"></div></section>
+</main>
+
+<footer>
+  Nada é enviado para fora. As letras e as marcações de protocolo ficam guardadas só neste aparelho. O gabarito embutido é o preliminar da Prova 1 (Tipo 1 Branca). Só o cartão de respostas vale para a correção (8.10).
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const G="B E D A A C A B D C B D D D A B C D E A B C B A E D C C A C E D C E C A B D C A B E D A B D E B C A B E D B C A B C D E".split(" ");
+const DISC=[["Língua Portuguesa","LP",1,10],["Raciocínio Lógico-Matemático","RLM",11,15],["Atualidades","Atualidades",16,20],["Conhecimentos Pedagógicos","Pedagógicos",21,30],["Artes","Artes",31,60]];
+const discOf=q=>DISC.find(d=>q>=d[2]&&q<=d[3]);
+const pts=n=>(n*10/60).toFixed(2).replace(".",",");
+
+/* Vereditos: triagem (s1) + lote de recursos (s2). Onde divergem, vale o lote. tese:null = nenhuma tese aponta letra única. */
+const V={
+58:{o:1,st:"Protocolar",on:1,f:"Média-baixa",tese:null,t:"(C) e (D) atendem ao comando: duas habilidades da BNCC servem à prática descrita.",n:"Antes de protocolar: conferir a redação da EF69AR34 na BNCC oficial do MEC. As transcrições vieram de resumos de busca.",b:"A ação central é pesquisar a dança; o patrimônio é pano de fundo.",r:"O texto cita a finalidade escrita no próprio enunciado e mostra que o gabarito também é adaptação do texto oficial."},
+5:{o:2,st:"Protocolar",on:1,f:"Média-alta",tese:null,t:"Nenhuma alternativa segue sujeito + verbo + complemento + adjunto, a estrutura que o próprio comando definiu.",n:"Com a letra diferente de A, a Q5 sobe para logo depois da Q58. Confirme no cartão, que é o que vale (8.10).",b:"O \"não\" integra o predicado, e (A) é a frase mais próxima da ordem direta.",r:"O comando pede a estrutura que ele mesmo definiu, não a frase mais próxima dela. Além disso, (A) termina em complemento."},
+60:{o:3,st:"Só se sobrar tempo",f:"Baixa",tese:null,t:"Pede a afirmativa INCORRETA e tem duas: (B) e (E).",n:"Se o reconhecimento estadual da obra de Manoel Cordeiro chegou a virar lei, (B) passa a ser verdadeira e a tese cai.",b:"Em (B), \"patrimônio imaterial\" tem sentido conceitual, não de registro.",r:"Só em parte: o texto se apoia em \"políticas de patrimonialização\", expressão do próprio enunciado."},
+7:{o:4,st:"Só se sobrar tempo",f:"Baixa",tese:null,t:"(A) e (E) dependem de um dado que falta: o momento em que a fala é relatada.",n:"",b:"A transposição canônica converte \"amanhã\" em \"no dia seguinte\".",r:"O texto mostra que a regra depende de um dado ausente do enunciado. A neutralização é parcial."},
+2:{o:5,st:"Condicional",f:"Baixa",tese:null,t:"Mais de uma alternativa modifica a frase, desde que o caderno impresso traga \"visando a\" sem crase.",n:"Só protocolar se o caderno impresso trouxer \"visando a\" sem crase em (A), (B), (C) e (E), como no PDF. A foto sugere \"visando à\": com crase, não protocolar. Se caderno e PDF divergirem, o caminho é o recurso contra a aplicação (Anexo I), e não este texto.",b:"\"Visar\", no sentido de objetivar, admite complemento direto.",r:"Responde só em parte. É a tese mais frágil do lote."},
+3:{o:6,st:"Fora do lote final",f:"Média-baixa",tese:null,t:"Além de (D), (E) também tem problema de norma culta (correlação temporal), e (B) saiu sem ponto final.",n:"Apontada no dossiê, mas não incluída no lote final de recursos. Texto em versão única.",b:"",r:""},
+6:{o:7,st:"Fora do lote final",f:"Baixa-média",tese:null,t:"\"foi visto durante muitos séculos\" não afirma que a visão cessou, então (C) não decorre do texto.",n:"Apontada no dossiê, mas não incluída no lote final de recursos. Texto em versão única.",b:"",r:""}
+};
+const SEC5={
+2:"\"com vistas à\" equivale a \"visando à\", então a (D) não muda o sentido. A (E) troca \"ser humano\" e muda. Pegadinha legítima.",
+25:"O comando pede a exceção, e executar diretamente as políticas não é atribuição de conselho. Erro de leitura, não de elaboração.",
+27:"A (A) descreve o professor que \"sabe\", justamente o modelo que Freire combate. Gabarito sólido.",
+28:"A (E) restringe a competência a habilidades, e a (C) é a formulação ampla. A defesa da banca cabe em duas linhas."
+};
+const SEC5_DEF="Nenhum vício objetivo apareceu na leitura do PDF.";
+
+const PRE_C=q=>`Com fundamento no art. 5º, XXXIV, "a", e LV, e no art. 37, caput, da Constituição Federal, nos arts. 50 e 56 da Lei nº 9.784/1999, de aplicação subsidiária, e nos subitens 14.2, 14.4 e 14.6 do Edital nº 001/2026, interpõe-se recurso contra o gabarito preliminar da questão ${q}.`;
+const PRE_E=`Com base no art. 5º, XXXIV, "a", e LV, e no art. 37 da CF, nos arts. 50 e 56 da Lei 9.784/1999 e nos subitens 14.2, 14.4 e 14.6 do Edital 001/2026.`;
+
+const R={
+58:{c:`A questão 58 admite duas respostas: as alternativas (C) e (D) descrevem, com igual aderência, a prática proposta no enunciado, o que contraria a exigência de resposta única do subitem 8.5 do edital.
+
+O enunciado descreve pesquisa no Museu Virtual da Imagem da Dança Paraense sobre a trajetória de mestres e coletivos de carimbó, lundu e outras danças, com elaboração de um "percurso coreográfico e histórico" e partilha sobre como a experiência "se conecta com a identidade e a memória do Pará".
+
+A alternativa (C) adapta a habilidade EF69AR09 da BNCC: "Pesquisar e analisar diferentes formas de expressão, representação e encenação da dança, reconhecendo e apreciando composições de dança de artistas e grupos brasileiros e estrangeiros de diferentes épocas". A alternativa (D) adapta a EF69AR34: "Analisar e valorizar o patrimônio cultural, material e imaterial, de culturas diversas, em especial a brasileira, [...] favorecendo a construção de vocabulário e repertório relativos às diferentes linguagens artísticas".
+
+A etapa de pesquisa sobre a dança corresponde a (C). A finalidade declarada, relacionar mestres de carimbó e lundu à identidade e à memória do Pará, corresponde a (D), cujo objeto é a análise de manifestações culturais como patrimônio. O comando pede a habilidade "principal", mas não fornece critério que hierarquize meio e finalidade. A fidelidade textual tampouco distingue as opções: ambas suprimem trechos das habilidades oficiais, e (C) substitui o fecho original por "em diversos contextos".
+
+Havendo duas alternativas sustentáveis pelo próprio texto da questão, requer-se a anulação da questão 58, com atribuição da pontuação a todos os candidatos, nos termos do subitem 14.6.1 do edital.`,
+e:`A questão 58 admite duas respostas, contra o subitem 8.5. A alternativa (C) adapta a EF69AR09 da BNCC (pesquisar e analisar formas de expressão da dança). A (D) adapta a EF69AR34 (analisar o patrimônio cultural, material e imaterial, de culturas diversas, com construção de vocabulário e repertório). A proposta pesquisa a dança, o que atende (C), mas tem por finalidade declarada relacionar mestres de carimbó e lundu "com a identidade e a memória do Pará", o que atende (D). O comando pede a habilidade "principal" sem critério que hierarquize meio e finalidade, e as duas opções são adaptações parciais do texto oficial. Requer-se a anulação da questão, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`},
+60:{c:`A questão 60, que pede a afirmativa incorreta, apresenta duas alternativas incorretas, (B) e (E), o que impede a resposta única exigida pelo subitem 8.5 do edital.
+
+A alternativa (B) afirma, em termos categóricos, que "as vertentes sonoras urbanas, como as composições de mestres da guitarrada, constituem patrimônio imaterial". O próprio enunciado vincula a legitimidade dessas heranças a "políticas de patrimonialização", isto é, a atos formais de reconhecimento. No plano federal, a Lei nº 15.192 reconheceu a guitarrada como manifestação da cultura nacional, ato que se refere a um gênero específico, e não à categoria "vertentes sonoras urbanas". A alternativa generaliza, portanto, um atributo que, pelo recorte adotado no enunciado, depende de patrimonialização.
+
+A alternativa (E) é igualmente incorreta, como reconhece o gabarito, ao subordinar a apreciação à "dimensão subjetiva do som".
+
+Com duas afirmativas incorretas e comando que exige apenas uma, a questão não admite julgamento objetivo. Requer-se a anulação da questão 60, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`,
+e:`A questão 60, que pede a afirmativa incorreta, tem duas incorretas, (B) e (E), contra o subitem 8.5. A (B) afirma que "as vertentes sonoras urbanas, como as composições de mestres da guitarrada, constituem patrimônio imaterial". O enunciado vincula essa condição a "políticas de patrimonialização", e a Lei nº 15.192 reconheceu a guitarrada como manifestação da cultura nacional, ato restrito a esse gênero e não à categoria afirmada. A (E) é incorreta, como reconhece o gabarito. Requer-se a anulação da questão, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`},
+7:{c:`A questão 7 admite duas respostas, (A) e (E), porque o comando não fixa o momento em que a fala é relatada, dado do qual depende a transposição do advérbio "amanhã". Isso contraria a exigência de resposta única do subitem 8.5 do edital.
+
+Na passagem ao discurso indireto, as expressões de tempo se ajustam conforme a distância entre o momento da fala e o momento do relato. A troca de "amanhã" por "no dia seguinte" pressupõe relato em dia posterior ao da fala. Relatada no mesmo dia, a frase "Ele disse que iria amanhã com a mãe dele ao jogo do Remo", da alternativa (E), conserva a mesma referência temporal do falante e mantém a correlação entre "disse" e o futuro do pretérito "iria", tal como a alternativa (A).
+
+O enunciado oferece apenas "Ele disse que", sem situar o relato no tempo. Sem esse dado, as duas formas transpõem corretamente a frase, cada uma em uma das situações possíveis, e a escolha entre elas não decorre do texto da questão. Requer-se a anulação da questão 7, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`,
+e:`A questão 7 admite duas respostas, (A) e (E), contra o subitem 8.5. A troca de "amanhã" por "no dia seguinte" só se impõe quando o relato ocorre em dia posterior ao da fala. Relatada no mesmo dia, a frase da (E), "Ele disse que iria amanhã com a mãe dele ao jogo do Remo", conserva a referência temporal e a correlação entre "disse" e "iria", como a (A). O enunciado traz apenas "Ele disse que", sem situar o relato no tempo, e por isso não permite escolher entre as duas formas. Requer-se a anulação da questão, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`},
+5:{c:`A questão 5 não apresenta alternativa correta: nenhuma das frases segue a sequência sujeito + verbo + complemento + adjunto definida no próprio comando, o que contraria a exigência de resposta única do subitem 8.5 do edital.
+
+Em (A), gabarito preliminar, "Um professor não deve ensinar a seus alunos toda a sua ciência", o adjunto adverbial "não" antecede a locução verbal, e a frase termina em complemento ("toda a sua ciência"), sem adjunto final. A sequência efetiva é sujeito + adjunto + verbo + objeto indireto + objeto direto. Em (B) e (D), os verbos "é" e "são" são de ligação, seguidos de predicativo do sujeito, e não de complemento verbal. Também não há adjunto adverbial ao final, e os adjuntos adnominais internos aos sintagmas nominais não ocupam posição própria na sequência oracional. Em (C), o adjunto "nos dias atuais" vem intercalado entre sujeito e verbo. Em (E), o adjunto "Nos exames internacionais" abre a frase.
+
+O comando não pede a frase mais próxima da ordem direta. Pede a que "exemplifica corretamente essa estrutura", tal como ele a definiu, com quatro termos em ordem. Nenhuma alternativa cumpre o critério. Requer-se a anulação da questão 5, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`,
+e:`A questão 5 não tem alternativa correta, contra o subitem 8.5: nenhuma frase segue a sequência sujeito + verbo + complemento + adjunto fixada pelo comando. Em (A), gabarito, o adjunto "não" antecede o verbo e a frase termina em complemento, sem adjunto final. Em (B) e (D), há verbo de ligação e predicativo, sem complemento verbal nem adjunto final. Em (C), o adjunto "nos dias atuais" separa sujeito e verbo. Em (E), o adjunto abre a frase. O comando pede a frase que "exemplifica corretamente essa estrutura", e nenhuma o faz. Requer-se a anulação da questão, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`},
+2:{c:`A questão 2 não admite resposta única: na redação impressa, as alternativas (A), (B), (C) e (E) suprimem o acento indicativo de crase da definição original, "visando à integração social", e com isso também alteram a frase de origem, enquanto o comando pede a única que "modifica o seu sentido original".
+
+Na definição transcrita, "visar" vem construído com a preposição "a", no sentido de ter por fim, e a fusão com o artigo produz "à integração". Em "visando a integração social", o segmento passa a complemento sem preposição, construção que o verbo admite em acepções diversas da original. A mudança de regência interfere na leitura do segmento final, que integra o sentido da definição.
+
+Assim, a alteração não é exclusiva de (E), que troca "ser humano" por "ser intelectual, humano". Alcança também (A), (B) e (C). Apenas (D) conserva a construção com preposição e crase ("com vistas à"). Havendo mais de uma alternativa que modifica a frase original, a questão perde a resposta única exigida pelo subitem 8.5. Requer-se a anulação da questão 2, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`,
+e:`A questão 2 não admite resposta única, contra o subitem 8.5. Na redação impressa, (A), (B), (C) e (E) suprimem a crase de "visando à integração social". Sem a preposição, "a integração social" passa a complemento direto, construção que o verbo admite em acepções diversas da original, o que altera a leitura do segmento final. A modificação não é exclusiva de (E). Alcança também (A), (B) e (C), e só (D) conserva a construção original ("com vistas à"). Requer-se a anulação da questão, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`},
+3:{u:1,c:`A questão 3 admite mais de uma resposta: além de (D), a alternativa (E) também apresenta problema de norma culta, o que impede a resposta única exigida pelo subitem 8.5.
+
+Em (E), a oração concessiva no pretérito imperfeito do subjuntivo ("mesmo que [...] fossem respondidas") está correlacionada a futuro do pretérito composto ("não teriam sido tocados"). A correlação temporal padrão exige futuro do pretérito simples ("não seriam tocados") ou, para manter o composto, mais-que-perfeito do subjuntivo ("tivessem sido respondidas"). Some-se a isso que a alternativa (B) foi impressa sem pontuação final ("sem ará-lo"), desvio gráfico frente à norma.
+
+Com mais de uma alternativa apresentando problema de norma culta, a questão admite mais de uma resposta. Requer-se a anulação, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`},
+6:{u:1,c:`A alternativa (C), gabarito preliminar da questão 6, atribui ao segmento uma informação que ele não contém.
+
+A locução "foi visto durante muitos séculos" localiza no passado a duração da visão do trabalho docente como sacerdócio, mas não afirma que essa visão cessou. Que ela deixou de existir é inferência externa ao texto, não implicação dele. O pretérito delimita o período relatado e é compatível tanto com a permanência quanto com o fim do fenômeno.
+
+As demais alternativas também extrapolam o segmento: (A) a crítica, (B) a exclusividade, (D) a sintaxe e (E) a inadequação do título. Sem alternativa sustentada pelo texto, a questão não tem resposta correta (subitem 8.5). Requer-se a anulação, com atribuição da pontuação a todos os candidatos (subitem 14.6.1).`}
+};
+const recText=(q,v)=>{const r=R[q];const body=(r.u||v==="c")?r.c:r.e;return (v==="c"?PRE_C(q):PRE_E)+"\n\n"+body;};
+
+/* estado */
+const KEY="cruzador-seducpa26-artes";
+let S={txt:"",prot:{},sim:{},ver:"c",sel:null};
+try{
+  const st=(window.stellaria&&window.stellaria.estado)||JSON.parse(localStorage.getItem(KEY)||"null");
+  if(st&&typeof st==="object")S=Object.assign(S,st);
+}catch(e){}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  try{if(window.stellaria&&window.stellaria.guardar)window.stellaria.guardar(S)}catch(e){}
+}
+
+/* parser */
+function parse(txt){
+  const t=(txt||"").trim(); if(!t)return null;
+  const ans=Array(61).fill(null),msgs=[];
+  if(/\d/.test(t)){
+    const re=/(\d{1,3})\s*[-–—.:)=]?\s*([A-Za-z*?_])?/g,seen={},rep=[],sem=[],inv=[],out=[];let m;
+    while((m=re.exec(t))){
+      const n=+m[1],l=(m[2]||"").toUpperCase();
+      if(n<1||n>60){out.push(n);continue}
+      if(seen[n]){rep.push(n);continue}
+      seen[n]=1;
+      if(!l){ans[n]="?";sem.push(n)}
+      else if("ABCDE".includes(l))ans[n]=l;
+      else if("X*?_".includes(l))ans[n]="—";
+      else{ans[n]="!";inv.push(n+l)}
+    }
+    const miss=[];for(let q=1;q<=60;q++)if(!seen[q])miss.push(q);
+    if(miss.length)msgs.push(`Faltando ${miss.length===60?"todas":"as questões "+miss.join(", ")}. Contam zero até você completar.`);
+    if(rep.length)msgs.push(`Número repetido: ${[...new Set(rep)].join(", ")}. Valeu a primeira ocorrência.`);
+    if(sem.length)msgs.push(`Número sem letra: ${sem.join(", ")}. Conta zero.`);
+    if(inv.length)msgs.push(`Letra inválida (só A a E, ou X para branco): ${inv.join(", ")}. Conta zero.`);
+    if(out.length)msgs.push(`Fora de 1 a 60, ignorado: ${out.join(", ")}.`);
+  }else{
+    const ch=t.replace(/[\s,;.|\/\-–—]+/g,"").toUpperCase().split("");const inv=[];
+    ch.slice(0,60).forEach((c,i)=>{const q=i+1;
+      if("ABCDE".includes(c))ans[q]=c;else if("X*?_".includes(c))ans[q]="—";else{ans[q]="!";inv.push(q+"("+c+")")}});
+    if(ch.length<60)msgs.push(`Vieram ${ch.length} letras: faltam ${60-ch.length}, da questão ${ch.length+1} em diante. Contam zero.`);
+    if(ch.length>60)msgs.push(`Vieram ${ch.length} letras: sobram ${ch.length-60}, que foram ignoradas.`);
+    if(inv.length)msgs.push(`Letra inválida em: ${inv.join(", ")}. Conta zero.`);
+  }
+  return {ans,msgs};
+}
+const markLabel=a=>a===null?"não informada":a==="—"?"em branco ou rasurada":a==="?"?"sem letra":a==="!"?"letra inválida":"marcou "+a;
+
+function counts(ok){
+  const c={t:0,b:0,e:0,d:DISC.map(()=>0)};
+  for(let q=1;q<=60;q++)if(ok[q]){c.t++;q<=30?c.b++:c.e++;c.d[DISC.indexOf(discOf(q))]++}
+  return c;
+}
+const selo=x=>x>=15?'<span class="selo">aprovada</span>':'<span class="selo bad">eliminada</span>';
+const zeros=c=>DISC.filter((d,i)=>c.d[i]===0).map(d=>d[1]);
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+let P=null,OK=[],ERR=[],LOTE=[];
+
+function render(){
+  P=parse(S.txt);
+  const ul=$("msgs");
+  if(!P){$("out").hidden=true;ul.innerHTML="";return}
+  ul.innerHTML=P.msgs.length?P.msgs.map(m=>`<li>${esc(m)}</li>`).join(""):'<li class="ok">Leitura limpa: 60 questões, sem número faltando, repetido ou letra inválida.</li>';
+  OK=[];ERR=[];
+  for(let q=1;q<=60;q++){OK[q]=P.ans[q]===G[q-1];if(!OK[q])ERR.push(q)}
+  LOTE=ERR.filter(q=>V[q]).sort((a,b)=>V[a].o-V[b].o);
+  if(S.sel==null||!LOTE.includes(S.sel))S.sel=LOTE[0]||null;
+  Object.keys(S.sim).forEach(k=>{if(!ERR.includes(+k))delete S.sim[k]});
+  const c=counts(OK);$("out").hidden=false;
+
+  /* 1 */
+  let h=`<div class="big-n">${c.t}<small>de 60</small></div>`;
+  if(c.t!==37)h+=`<div class="alert">O caderno dizia 37 acertos, e o cruzamento deu ${c.t}. Releia as letras coladas contra o cartão: só o cartão vale para a correção (8.10), e uma rasura conta zero (8.9).</div>`;
+  else h+=`<p class="note">Bate com os 37 contados no caderno.</p>`;
+  h+=`<div class="grid" aria-label="Mapa das 60 questões">${Array.from({length:60},(_,i)=>{const q=i+1,a=P.ans[q];const l=a&&"ABCDE".includes(a)?a:(a==="—"?"·":"?");return `<div class="c${OK[q]?"":" x"}" title="Q${q}: ${markLabel(a)}; gabarito ${G[i]}"><b>${q}</b>${l}<span>/${G[i]}</span></div>`}).join("")}</div><p class="legend">Cada célula mostra o número, a letra marcada e o gabarito preliminar. Erros em vermelho.</p>`;
+  $("s1").innerHTML=h;
+
+  /* 2 */
+  const z=zeros(c);const elim=c.b<15||c.e<15||z.length;
+  $("s2").innerHTML=`<div class="two"><div><div class="lbl">Conhecimentos Básicos · Q1–30</div><div class="val">${c.b}/30</div>${selo(c.b)}</div><div><div class="lbl">Conhecimentos Específicos · Q31–60</div><div class="val">${c.e}/30</div>${selo(c.e)}</div></div>
+  <p class="note">Mínimo de 15 em cada parte, contadas de forma independente (8.16). ${elim?'<strong style="color:var(--alert)">Pela conta de agora, a objetiva elimina.</strong> Com eliminação, recurso na parte afetada deixa de ser opcional.':"Nas duas partes, o mínimo está cumprido."} A discursiva de Artes, Região Metropolitana, AC, só é corrigida até a 32ª posição, mais os empatados na última (Anexo XV e 8.20.1.2).</p>`;
+
+  /* 3 */
+  $("s3").innerHTML=`<table><thead><tr><th>Disciplina</th><th>Questões</th><th style="text-align:right">Acertos</th></tr></thead><tbody>${DISC.map((d,i)=>`<tr class="${c.d[i]===0?"zero":""}"><td>${d[0]}</td><td>${d[2]}–${d[3]}</td><td class="num">${c.d[i]}/${d[3]-d[2]+1}</td></tr>`).join("")}</tbody></table>`+
+  (z.length?`<div class="alert">Disciplina zerada: ${z.join(", ")}. Zerar qualquer disciplina elimina (Anexo V, 2.2). Vale a leitura mais dura entre o 8.16(b), que fala em módulo, e o Anexo V, que fala em disciplina.</div>`:`<p class="note">Nenhuma disciplina zerada (Anexo V, 2.2). RLM e Atualidades têm só 5 questões cada, então são as mais expostas.</p>`);
+
+  /* 4 */
+  $("s4").innerHTML=`<div class="nota"><div class="big-n" style="font-size:clamp(52px,11vw,80px)">${pts(c.t)}</div><div class="lbl">de 10 · suposição</div></div><p class="note">Suposição: peso igual, 10/60 por questão. O 8.6.2 manda buscar a pontuação por questão no Anexo V, que não a traz. É lacuna do edital, e esta conta não é a nota oficial. A nota de corte é desconhecida.</p>`;
+
+  /* 5 */
+  const silent=Object.keys(V).map(Number).filter(q=>OK[q]).sort((a,b)=>a-b);
+  let s5="";
+  if(silent.length)s5+=`<div class="silence"><h3>Silêncio tático</h3>${silent.map(q=>`<p><strong>Q${q}</strong>: marcou ${G[q-1]}, que é o gabarito preliminar. Não protocolar e não comentar a questão em grupos. Uma anulação daria o ponto a quem errou e nada a quem acertou.</p>`).join("")}</div>`;
+  if(!ERR.length)s5+=`<p>Nenhum erro contra o gabarito preliminar.</p>`;
+  else{
+    s5+=`<p class="note" style="margin:0 0 6px">${LOTE.length?`${LOTE.length} com tese de recurso, em ordem de protocolo. Depois delas, as demais erradas, em ordem numérica.`:"Nenhuma das erradas tem tese de recurso."} Nenhuma tese aponta uma única letra como a certa, então o botão de alteração de gabarito não aparece nesta prova.</p>`;
+    const order=[...LOTE,...ERR.filter(q=>!V[q])];
+    s5+=`<ol class="items">`+order.map(q=>{
+      const v=V[q],a=P.ans[q],d=discOf(q)[1];
+      let li=`<li class="it"><div class="it-h"><span class="qn">Q${q}</span><span class="meta">${d} · ${markLabel(a)} · gabarito ${G[q-1]}</span>`;
+      if(v){
+        const lbl=(v.tese&&a===v.tese)?`Alteração para ${a} + subsidiário anulação`:"Anulação";
+        li+=`<span class="tag${v.on?" on":""}">${v.st}</span></div><p><span class="ord">#${LOTE.indexOf(q)+1}</span> ${esc(v.t)}</p><p class="small">Força administrativa (estimativa, não estatística da banca): ${v.f}.${v.n?" "+esc(v.n):""}</p>${v.b?`<p class="small"><em>O que a banca vai dizer:</em> ${esc(v.b)} <em>Como o texto responde:</em> ${esc(v.r)}</p>`:""}<div class="act"><button class="btn" type="button" data-open="${q}">${lbl}</button><span class="count">abre o texto na seção 06</span></div>`;
+      }else{
+        li+=`</div><div class="act"><span class="stop">Não recorrer — banca certa</span></div><p class="small">${esc(SEC5[q]||SEC5_DEF)}</p>`;
+      }
+      return li+`</li>`;
+    }).join("")+`</ol>`;
+  }
+  s5+=`<p class="note">Leitura adotada: o veredito vem da triagem (s1), e os textos, do lote de recursos (s2). Onde os dois divergem (Q2, Q3, Q6 e Q7), vale o lote, e o que ficou de fora aparece marcado como tal.</p>`;
+  $("s5").innerHTML=s5;
+
+  render6();render7(c);render8();save();
+}
+
+function render6(){
+  if(!LOTE.length){$("s6").innerHTML=`<p>Sem recurso a copiar: nenhuma questão errada tem tese.</p>`;return}
+  const q=S.sel,uni=!!R[q].u,v=uni?"c":S.ver,txt=recText(q,v);
+  $("s6").innerHTML=`<div class="ctrl"><div><label class="lbl" for="sel">Questão</label><select id="sel">${LOTE.map(x=>`<option value="${x}"${x===q?" selected":""}>Q${x} · ${V[x].st}</option>`).join("")}</select></div>
+  <div class="seg" role="group" aria-label="Versão">${uni?`<button type="button" aria-pressed="true" disabled>Versão única</button>`:`<button type="button" data-ver="e" aria-pressed="${v==="e"}">Enxuta</button><button type="button" data-ver="c" aria-pressed="${v==="c"}">Completa</button>`}</div></div>
+  <pre class="txt" id="rtxt"></pre>
+  <div class="row" style="margin-top:12px"><button class="btn" type="button" id="copy">Copiar recurso Q${q}</button><span class="count">${txt.length} caracteres. Alguns portais contam cada quebra de linha como 2, e o contador do formulário é o que vale.</span></div>
+  <p class="note">Sem nome, inscrição ou assinatura (14.11). Selecione no formulário a opção Anulação. Se o campo recusar o tamanho, use a enxuta e, se ainda faltar espaço, corte o preâmbulo, nunca o pedido. Não compartilhe o texto em grupos: a FGV agrupa e indefere peças idênticas.</p>`;
+  $("rtxt").textContent=txt;
+}
+
+function render7(c0){
+  if(!ERR.length){$("s7").innerHTML=`<p>Sem erros, sem nada a simular.</p>`;return}
+  const ok2=OK.slice();let rel=0;
+  ERR.forEach(q=>{const m=S.sim[q];if(m){ok2[q]=true;rel+=m==="alt"?2:1}});
+  const c=counts(ok2),z=zeros(c);
+  const rows=ERR.map(q=>{const a=P.ans[q],canAlt=a&&"ABCDE".includes(a),m=S.sim[q]||"";
+    return `<tr><td><strong>Q${q}</strong> <span class="meta">${discOf(q)[1]}${V[q]?" · com tese":""}</span></td><td><label class="chk"><input type="checkbox" data-sim="${q}" data-k="anul"${m==="anul"?" checked":""}> se anularem</label><label class="chk${canAlt?"":" dis"}"><input type="checkbox" data-sim="${q}" data-k="alt"${m==="alt"?" checked":""}${canAlt?"":" disabled"}> se alterarem para ${canAlt?a:"a minha letra"}</label></td></tr>`}).join("");
+  $("s7").innerHTML=`<table class="sim"><tbody>${rows}</tbody></table>
+  <div class="simres" aria-live="polite">
+   <p><strong>Nova contagem:</strong> ${c.t}/60 · nota estimada ${pts(c.t)} (antes ${pts(c0.t)})</p>
+   <p>Básicos ${c.b}/30 ${selo(c.b)} &nbsp; Específicos ${c.e}/30 ${selo(c.e)}</p>
+   ${z.length?`<p style="color:var(--alert)">Ainda zerada: ${z.join(", ")} (Anexo V, 2.2).</p>`:""}
+   <p><strong>Ganho em relação a quem acertou:</strong> +${rel} ${rel===1?"questão":"questões"} (+${pts(rel)}).</p>
+   <p class="note">A anulação dá o ponto a todos (14.6.1): você ganha 1, quem acertou fica igual, e a distância cai 1. A alteração vale para todos (14.6.2): você ganha 1 e quem marcou o gabarito antigo perde 1, então a distância cai 2. Em relação a quem errou a mesma questão, a anulação não muda nada.</p>
+  </div>`;
+}
+
+function render8(){
+  const list=LOTE;
+  $("s8").innerHTML=`<p class="deadline">Prazo até 02/12/2026 (Anexo I). Horário de encerramento: confira no site, porque ele não consta no edital lido.</p>
+  <p class="note" style="margin:0 0 16px">Formulário: <a href="https://conhecimento.fgv.br/concursos/seducpa26" target="_blank" rel="noopener">conhecimento.fgv.br/concursos/seducpa26</a>. Só por esse formulário, nunca por e-mail (14.10).</p>
+  ${list.length?`<ul class="prot">${list.map(q=>{const t=S.prot[q];return `<li><label class="chk"><input type="checkbox" data-prot="${q}"${t?" checked":""}> protocolei a Q${q}</label>${t?`<time>${esc(t)}</time>`:`<span class="count">${V[q].st}</span>`}</li>`}).join("")}</ul>`:"<p>Nenhum recurso a protocolar.</p>"}`;
+}
+
+async function copyText(txt,btn){
+  let done=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);done=true}}catch(e){}
+  if(!done){try{const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();done=document.execCommand("copy");ta.remove()}catch(e){}}
+  const old=btn.textContent;btn.textContent=done?"Copiado":"Não copiou: selecione o texto e copie à mão";
+  setTimeout(()=>{btn.textContent=old},2200);
+}
+
+/* eventos */
+const ent=$("entrada"),ta=$("txt");
+ta.value=S.txt||"";
+if(S.txt)ent.hidden=false;
+$("start").addEventListener("click",()=>{ent.hidden=false;ent.classList.add("fade");ta.focus();ent.scrollIntoView({behavior:"smooth",block:"start"})});
+$("go").addEventListener("click",()=>{S.txt=ta.value;render();if(!$("out").hidden)$("out").scrollIntoView({behavior:"smooth",block:"start"})});
+let tm;ta.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{S.txt=ta.value;render()},400)});
+$("clr").addEventListener("click",()=>{ta.value="";S.txt="";S.sim={};render();save();ta.focus()});
+
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");
+  if(o){S.sel=+o.dataset.open;render6();save();$("sec6").scrollIntoView({behavior:"smooth",block:"start"});return}
+  const v=e.target.closest("[data-ver]");
+  if(v){S.ver=v.dataset.ver;render6();save();return}
+  if(e.target.id==="copy"){copyText($("rtxt").textContent,e.target)}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.id==="sel"){S.sel=+t.value;render6();save();return}
+  if(t.dataset.sim){const q=t.dataset.sim;if(t.checked)S.sim[q]=t.dataset.k;else delete S.sim[q];render7(counts(OK));save();return}
+  if(t.dataset.prot){const q=t.dataset.prot;if(t.checked)S.prot[q]=new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});else delete S.prot[q];render8();save()}
+});
+
+render();
+})();
+</script>
+</body>
+</html>
